@@ -1,0 +1,62 @@
+// ------------------------------------------------------------------
+// App.jsx  -  Definition des routes de l'application
+// ------------------------------------------------------------------
+import { useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import Navbar from './components/Navbar.jsx';
+import Footer from './components/Footer.jsx';
+import Home from './pages/Home.jsx';
+import Providers from './pages/Providers.jsx';
+import ProviderDetail from './pages/ProviderDetail.jsx';
+import Login from './pages/Login.jsx';
+import Register from './pages/Register.jsx';
+import NotFound from './pages/NotFound.jsx';
+import EspaceLayout from './pages/espace/EspaceLayout.jsx';
+import Espace from './pages/espace/Espace.jsx';
+import EspaceProfil from './pages/espace/EspaceProfil.jsx';
+import EspaceServices from './pages/espace/EspaceServices.jsx';
+import EspaceGalerie from './pages/espace/EspaceGalerie.jsx';
+import EspaceCalendrier from './pages/espace/EspaceCalendrier.jsx';
+
+/** Remonte en haut de page a chaque changement d'URL */
+function HautDePage() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+export default function App() {
+  return (
+    <div className="flex min-h-screen flex-col">
+      <HautDePage />
+      <Navbar />
+
+      <main className="flex-1">
+        <Routes>
+          {/* --- Pages publiques (Phase 1) --- */}
+          <Route path="/" element={<Home />} />
+          <Route path="/prestataires" element={<Providers />} />
+          <Route path="/prestataires/:id" element={<ProviderDetail />} />
+          <Route path="/connexion" element={<Login />} />
+          <Route path="/inscription" element={<Register />} />
+
+          {/* --- Espace prestataire (Phase 2) : routes imbriquees ---
+              EspaceLayout fournit les onglets, Outlet affiche la page */}
+          <Route path="/espace" element={<EspaceLayout />}>
+            <Route index element={<Espace />} />
+            <Route path="profil" element={<EspaceProfil />} />
+            <Route path="services" element={<EspaceServices />} />
+            <Route path="galerie" element={<EspaceGalerie />} />
+            <Route path="calendrier" element={<EspaceCalendrier />} />
+          </Route>
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

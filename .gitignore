@@ -1,0 +1,30 @@
+# ---------------------------------------------------------------
+# .gitignore - Wedding Project
+# On ne versionne JAMAIS : secrets, dependances, base de donnees,
+# images envoyees par les utilisateurs et fichiers generes.
+# ---------------------------------------------------------------
+
+# --- Dependances ---
+node_modules/
+
+# --- Secrets (jamais dans Git !) ---
+.env
+backend/.env
+
+# --- Base de donnees locale ---
+*.db
+*.db-journal
+*.sqlite
+
+# --- Fichiers generes par le build ---
+frontend/dist/
+dist/
+
+# --- Images envoyees et placeholders (regeneres par le seed) ---
+backend/public/uploads/
+backend/public/media/
+
+# --- Divers ---
+*.log
+.DS_Store
+Thumbs.db

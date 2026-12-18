@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Wedding Project">
+  <!-- Logo : deux alliance entrelacees + une pierre precieuse
+       (rappel du mariage). Fond transparent, utilise dans la navbar. -->
+  <defs>
+    <!-- Or (bague de gauche) -->
+    <linearGradient id="or" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8cf7a" />
+      <stop offset="0.5" stop-color="#c9a227" />
+      <stop offset="1" stop-color="#9a7b17" />
+    </linearGradient>
+    <!-- Bordeaux (bague de droite) -->
+    <linearGradient id="bordeaux" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a94a6c" />
+      <stop offset="1" stop-color="#57142d" />
+    </linearGradient>
+    <!-- Pierre (diamant) -->
+    <linearGradient id="pierre" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf0" />
+      <stop offset="1" stop-color="#e8cf7a" />
+    </linearGradient>
+  </defs>
+
+  <!-- Bague de gauche (or) -->
+  <circle cx="36" cy="58" r="22" fill="none" stroke="url(#or)" stroke-width="7" />
+
+  <!-- Bague de droite (bordeaux) : passe PAR-DESSUS la bague d'or -->
+  <circle cx="60" cy="58" r="22" fill="none" stroke="url(#bordeaux)" stroke-width="7" />
+
+  <!-- Puis un morceau de la bague d'or repasse par-dessus :
+       les deux bagues semblent entrelacees (effet "chainons") -->
+  <path d="M34.1 34.1 A22 22 0 0 1 56.7 48.5"
+        fill="none" stroke="url(#or)" stroke-width="7" stroke-linecap="round" />
+
+  <!-- Pierre precieuse posee sur le croisement (symbolique mariage) -->
+  <g stroke="#9a7b17" stroke-width="1.4" stroke-linejoin="round">
+    <!-- Couronne (haut du diamant) -->
+    <path d="M39 26 L43 17 H53 L57 26 Z" fill="url(#pierre)" />
+    <!-- Pointe (bas du diamant) -->
+    <path d="M39 26 L48 40 L57 26 Z" fill="url(#pierre)" />
+    <!-- Facettes -->
+    <g stroke-width="1" stroke-opacity="0.65" fill="none">
+      <path d="M39 26 H57" />
+      <path d="M43 17 L44.5 26 L48 40" />
+      <path d="M53 17 L51.5 26 L48 40" />
+    </g>
+  </g>
+</svg>
