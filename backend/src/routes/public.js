@@ -90,10 +90,12 @@ router.get('/prestataires', (req, res) => {
               WHERE s.prestataire_id = p.id) AS nb_services,
             (SELECT ROUND(AVG(a.note), 1) FROM avis a
                JOIN reservations r ON r.id = a.reservation_id
-              WHERE r.prestataire_id = p.id) AS note_moyenne,
+              WHERE r.prestataire_id = p.id
+                AND a.statut_moderation = 'publie') AS note_moyenne,
             (SELECT COUNT(*) FROM avis a
                JOIN reservations r ON r.id = a.reservation_id
-              WHERE r.prestataire_id = p.id) AS nb_avis,
+              WHERE r.prestataire_id = p.id
+                AND a.statut_moderation = 'publie') AS nb_avis,
             (SELECT m.url FROM medias m
               WHERE m.prestataire_id = p.id
               ORDER BY m.id LIMIT 1) AS photo
@@ -174,7 +176,7 @@ router.get('/prestataires/:id', (req, res) => {
   const stats = one(
     `SELECT COUNT(*) AS nb_avis, ROUND(AVG(note), 1) AS note_moyenne
        FROM avis a JOIN reservations r ON r.id = a.reservation_id
-      WHERE r.prestataire_id = ?`,
+      WHERE r.prestataire_id = ? AND a.statut_moderation = 'publie'`,
     [id]
   );
 

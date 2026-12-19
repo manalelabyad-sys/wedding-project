@@ -12,6 +12,7 @@ import authRoutes from './routes/auth.js';
 import espaceRoutes from './routes/espace.js';
 import publicRoutes from './routes/public.js';
 import reservationsRoutes from './routes/reservations.js';
+import adminRoutes from './routes/admin.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -34,6 +35,7 @@ app.get('/api/sante', (req, res) => res.json({ statut: 'ok' }));
 app.use('/api/auth', authRoutes);
 app.use('/api/espace', espaceRoutes); // espace prestataire (role requis)
 app.use('/api/reservations', reservationsRoutes); // demandes (role client)
+app.use('/api/admin', adminRoutes); // espace administrateur (role admin)
 app.use('/api', publicRoutes);
 
 // --- Fichiers statiques : images du seed + photos uploadees -----------

@@ -66,7 +66,7 @@ router.get('/resume', (req, res) => {
   const avis = one(
     `SELECT COUNT(*) AS n, ROUND(AVG(a.note), 1) AS moyenne
        FROM avis a JOIN reservations r ON r.id = a.reservation_id
-      WHERE r.prestataire_id = ?`,
+      WHERE r.prestataire_id = ? AND a.statut_moderation = 'publie'`,
     [fiche.id]
   );
 
