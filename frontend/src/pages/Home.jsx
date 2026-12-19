@@ -68,10 +68,43 @@ export default function Home() {
     <div>
       {/* ================= HERO ================= */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary-dark to-ink text-white">
-        {/* Motif zellige + lueurs d'ambiance */}
+        {/* Motif zellige de fond */}
         <div className="zellige absolute inset-0" aria-hidden="true" />
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-gold/25 blur-3xl" aria-hidden="true" />
-        <div className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-primary-light/30 blur-3xl" aria-hidden="true" />
+
+        {/* Deux bagues de mariage (avec pierre) :
+            - sur mobile : toutes les deux cote a cote au centre du hero
+            - sur grand ecran (lg) : chacune part sur son cote (gauche / droite)
+              et l'embleme du mariage apparait au centre */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          {/* Bague doree — cote gauche */}
+          <svg
+            viewBox="0 0 120 120"
+            fill="none"
+            className="absolute left-1/2 top-2 h-32 w-32 -translate-x-[92%] opacity-25 transition-all duration-500 lg:left-0 lg:top-1/2 lg:h-80 lg:w-80 lg:-translate-x-[32%] lg:-translate-y-1/2 lg:opacity-40"
+          >
+            <circle cx="60" cy="68" r="42" stroke="#c9a227" strokeWidth="8" />
+            <path d="M52 14 L56 6 H64 L68 14 Z M52 14 L60 26 L68 14 Z" fill="#e8cf7a" />
+          </svg>
+
+          {/* Bague blanche — cote droit (miroir de la premiere) */}
+          <svg
+            viewBox="0 0 120 120"
+            fill="none"
+            className="absolute left-1/2 top-2 h-32 w-32 -translate-x-[8%] opacity-25 transition-all duration-500 lg:left-auto lg:right-0 lg:top-1/2 lg:h-80 lg:w-80 lg:translate-x-[32%] lg:-translate-y-1/2 lg:opacity-40"
+          >
+            <circle cx="60" cy="68" r="42" stroke="#ffffff" strokeWidth="8" />
+            <path d="M52 14 L56 6 H64 L68 14 Z M52 14 L60 26 L68 14 Z" fill="#ffffff" />
+          </svg>
+
+          {/* Embleme central (deux alliances entrelacees + pierre) :
+              visible uniquement en grand ecran, quand les bagues
+              s'ecartent sur les cotes */}
+          <img
+            src="/logo-clair.svg"
+            alt=""
+            className="absolute left-1/2 top-1/2 hidden h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 opacity-[0.15] lg:block"
+          />
+        </div>
 
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24">
           <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-gold-light backdrop-blur">
