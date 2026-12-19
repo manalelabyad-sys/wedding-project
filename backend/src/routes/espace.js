@@ -4,6 +4,9 @@
 //     router.use(authRequired, roleRequired('prestataire'))
 //
 //   GET    /api/espace/resume         -> statistiques du tableau de bord
+//   GET    /api/espace/reservations   -> demandes de reservation recues (phase 3)
+//   POST   /api/espace/reservations/:id/statut -> accepter / refuser /
+//          terminer / proposer une autre date (phase 3)
 //   GET    /api/espace/profil         -> ma page professionnelle
 //   PUT    /api/espace/profil         -> modifier ma page
 //   GET    /api/espace/services       -> mes services
@@ -71,12 +74,114 @@ router.get('/resume', (req, res) => {
     fiche, // contient "statut" : en_attente | valide | refuse
     statistiques: {
       vues: fiche.nb_vues || 0,
-      demandes: 0,
+      demandes: one(
+        'SELECT COUNT(*) AS n FROM reservations WHERE prestataire_id = ?',
+        [fiche.id]
+      ).n,
       services: nbServices.n,
       avis: avis.n,
       noteMoyenne: avis.moyenne,
     },
   });
+});
+
+// =====================================================================
+// 2. DEMANDES DE RESERVATION RECUES (phase 3, module 4.2)
+//    GET  /api/espace/reservations          -> liste des demandes
+//    POST /api/espace/reservations/:id/statut -> accepter / refuser /
+//         terminer / proposer une autre date
+// =====================================================================
+const DATE_OK = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Ajoute une ligne dans l'historique du cycle de vie. */
+function trace(reservationId, statut, commentaire) {
+  run(
+    'INSERT INTO reservation_historique (reservation_id, statut, commentaire) VALUES (?, ?, ?)',
+    [reservationId, statut, commentaire]
+  );
+}
+
+router.get('/reservations', (req, res) => {
+  const fiche = maFiche(req, res);
+  if (!fiche) return;
+
+  const reservations = all(
+    `SELECT r.*, u.nom AS client_nom, u.email AS client_email,
+            s.titre AS service_titre,
+            a.id AS avis_id, a.note AS avis_note
+       FROM reservations r
+       JOIN utilisateurs u ON u.id = r.client_id
+       LEFT JOIN services s ON s.id = r.service_id
+       LEFT JOIN avis a     ON a.reservation_id = r.id
+      WHERE r.prestataire_id = ?
+      ORDER BY r.id DESC`,
+    [fiche.id]
+  );
+
+  // Historique : une seule requete puis on range par reservation
+  const lignes = all(
+    `SELECT h.* FROM reservation_historique h
+       JOIN reservations r ON r.id = h.reservation_id
+      WHERE r.prestataire_id = ?
+      ORDER BY h.id`,
+    [fiche.id]
+  );
+  for (const r of reservations) r.historique = [];
+  for (const l of lignes) {
+    const r = reservations.find((x) => x.id === l.reservation_id);
+    if (r) r.historique.push(l);
+  }
+
+  res.json({ reservations });
+});
+
+router.post('/reservations/:id/statut', (req, res) => {
+  const fiche = maFiche(req, res);
+  if (!fiche) return;
+
+  const id = Number(req.params.id);
+  // La reservation doit appartenir a CE prestataire (jamais d'un autre)
+  const reservation = one(
+    'SELECT * FROM reservations WHERE id = ? AND prestataire_id = ?',
+    [id, fiche.id]
+  );
+  if (!reservation) {
+    return res.status(404).json({ message: 'Demande introuvable.' });
+  }
+
+  const { action, date } = req.body || {};
+
+  // ---- Cas special : proposer une autre date (module 4.2) ----
+  if (action === 'proposer_date') {
+    if (reservation.statut !== 'en_attente') {
+      return res.status(400).json({ message: 'Seule une demande en attente peut être modifiée.' });
+    }
+    if (!date || !DATE_OK.test(date)) {
+      return res.status(400).json({ message: 'Nouvelle date invalide (format AAAA-MM-JJ).' });
+    }
+    run('UPDATE reservations SET date_proposee = ? WHERE id = ?', [date, id]);
+    trace(id, 'en_attente', `Nouvelle date proposée : ${date}`);
+    return res.json({ reservation: one('SELECT * FROM reservations WHERE id = ?', [id]) });
+  }
+
+  // ---- Transitions autorisees du cycle de vie ----
+  const transitions = {
+    acceptee: { depuis: ['en_attente'], texte: 'Acceptée par le prestataire' },
+    refusee: { depuis: ['en_attente', 'acceptee'], texte: 'Refusée par le prestataire' },
+    terminee: { depuis: ['acceptee'], texte: 'Prestation terminée' },
+  };
+  const t = transitions[action];
+  if (!t) {
+    return res.status(400).json({ message: 'Action inconnue.' });
+  }
+  if (!t.depuis.includes(reservation.statut)) {
+    return res.status(400).json({ message: 'Changement de statut non autorisé ici.' });
+  }
+
+  run('UPDATE reservations SET statut = ? WHERE id = ?', [action, id]);
+  trace(id, action, t.texte);
+
+  res.json({ reservation: one('SELECT * FROM reservations WHERE id = ?', [id]) });
 });
 
 // =====================================================================
