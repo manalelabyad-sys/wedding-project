@@ -93,6 +93,8 @@ CREATE TABLE IF NOT EXISTS projets (
 
 -- 6.8 Reservation : id, projet (optionnel), client, prestataire, service,
 --                    date, statut, montant convenu
+-- Phase 3 : nb_invites (module 4.3) et date_proposee (module 4.2 :
+-- le prestataire peut proposer une autre date au client).
 CREATE TABLE IF NOT EXISTS reservations (
   id               INTEGER PRIMARY KEY AUTOINCREMENT,
   projet_id        INTEGER REFERENCES projets(id) ON DELETE SET NULL,
@@ -100,12 +102,24 @@ CREATE TABLE IF NOT EXISTS reservations (
   prestataire_id   INTEGER NOT NULL REFERENCES prestataires(id) ON DELETE CASCADE,
   service_id       INTEGER REFERENCES services(id) ON DELETE SET NULL,
   date_evement     TEXT,                             -- date evenement demandee
+  date_proposee    TEXT,                             -- autre date proposee (phase 3)
+  nb_invites       INTEGER CHECK (nb_invites IS NULL OR nb_invites >= 0),
   statut           TEXT NOT NULL DEFAULT 'en_attente'
                    CHECK (statut IN ('en_attente', 'acceptee', 'refusee',
                                      'terminee', 'annulee')),
   montant          REAL CHECK (montant IS NULL OR montant >= 0),
   message          TEXT,                             -- message du client
   date_creation    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Historique du cycle de vie d'une reservation (module 4.5) :
+-- chaque changement de statut ajoute une ligne (qui + quand).
+CREATE TABLE IF NOT EXISTS reservation_historique (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  reservation_id INTEGER NOT NULL REFERENCES reservations(id) ON DELETE CASCADE,
+  statut         TEXT    NOT NULL,                   -- statut apres l'evenement
+  commentaire    TEXT,                               -- ex. "Acceptee par le prestataire"
+  date_creation  TEXT    NOT NULL DEFAULT (datetime('now'))
 );
 
 -- 6.9 Message : id, reservation, expediteur, contenu, date

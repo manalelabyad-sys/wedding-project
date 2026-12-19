@@ -28,6 +28,22 @@ db.exec('PRAGMA foreign_keys = ON;');
 const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
 db.exec(schema);
 
+// --- Migration phase 3 ------------------------------------------------
+// Les colonnes nb_invites et date_proposee ont ete ajoutees aux
+// reservations en phase 3 : sur une base creee AVANT, il faut un
+// ALTER TABLE. Si la colonne existe deja, SQLite leve une erreur
+// qu'on ignore volontairement (d'ou le try/catch).
+for (const migration of [
+  'ALTER TABLE reservations ADD COLUMN nb_invites INTEGER',
+  'ALTER TABLE reservations ADD COLUMN date_proposee TEXT',
+]) {
+  try {
+    db.exec(migration);
+  } catch {
+    /* colonne deja presente : rien a faire */
+  }
+}
+
 // --- Petites aides pour eviter de rescrire prepare/run partout --------
 
 /** Requete qui retourne une ou plusieurs lignes. */
