@@ -79,6 +79,7 @@ export default function Espace() {
       {/* Raccourcis */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
+          { to: '/espace/demandes', label: 'Mes demandes', icone: '📨' },
           { to: '/espace/profil', label: 'Modifier ma page', icone: '🏢' },
           { to: '/espace/services', label: 'Gérer mes services', icone: '💰' },
           { to: '/espace/galerie', label: 'Ajouter des photos', icone: '🖼️' },

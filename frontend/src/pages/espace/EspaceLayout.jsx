@@ -12,6 +12,7 @@ const ONGLETS = [
   { to: '/espace/services', label: '💰 Mes services' },
   { to: '/espace/galerie', label: '🖼️ Ma galerie' },
   { to: '/espace/calendrier', label: '📅 Mon calendrier' },
+  { to: '/espace/demandes', label: '📨 Demandes' },
 ];
 
 export default function EspaceLayout() {

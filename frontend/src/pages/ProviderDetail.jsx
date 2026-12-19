@@ -11,6 +11,7 @@ import { Link, useParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import RatingStars from '../components/RatingStars.jsx';
 import Calendrier, { formatISOMois } from '../components/Calendrier.jsx';
+import FormulaireReservation from '../components/FormulaireReservation.jsx';
 import { Chargement, MessageErreur, Vide } from '../components/Etats.jsx';
 import { formatPrix, formatDate, onImageErreur } from '../lib/format.js';
 
@@ -229,9 +230,12 @@ export default function ProviderDetail() {
               <p className="text-xs text-ink/40">{services.length} service(s) proposé(s)</p>
             </div>
 
+            <FormulaireReservation prestataireId={p.id} />
+
             <div className="rounded-xl bg-cream p-3 text-xs leading-relaxed text-ink/60 ring-1 ring-black/5">
-              Pour réserver, contactez directement le prestataire. L'envoi de
-              demandes de réservation en ligne arrive dans la prochaine version.
+              Votre demande sera visible par le prestataire qui pourra
+              l’accepter, la refuser ou proposer une autre date. Vous
+              suivrez le statut depuis « Mes réservations ».
             </div>
           </div>
         </aside>

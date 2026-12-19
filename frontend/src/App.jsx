@@ -17,6 +17,8 @@ import EspaceProfil from './pages/espace/EspaceProfil.jsx';
 import EspaceServices from './pages/espace/EspaceServices.jsx';
 import EspaceGalerie from './pages/espace/EspaceGalerie.jsx';
 import EspaceCalendrier from './pages/espace/EspaceCalendrier.jsx';
+import EspaceDemandes from './pages/espace/EspaceDemandes.jsx';
+import MesReservations from './pages/MesReservations.jsx';
 
 /** Remonte en haut de page a chaque changement d'URL */
 function HautDePage() {
@@ -42,6 +44,9 @@ export default function App() {
           <Route path="/connexion" element={<Login />} />
           <Route path="/inscription" element={<Register />} />
 
+          {/* --- Espace client (Phase 3) : mes demandes + avis --- */}
+          <Route path="/mes-reservations" element={<MesReservations />} />
+
           {/* --- Espace prestataire (Phase 2) : routes imbriquees ---
               EspaceLayout fournit les onglets, Outlet affiche la page */}
           <Route path="/espace" element={<EspaceLayout />}>
@@ -50,6 +55,7 @@ export default function App() {
             <Route path="services" element={<EspaceServices />} />
             <Route path="galerie" element={<EspaceGalerie />} />
             <Route path="calendrier" element={<EspaceCalendrier />} />
+            <Route path="demandes" element={<EspaceDemandes />} />
           </Route>
 
           <Route path="*" element={<NotFound />} />

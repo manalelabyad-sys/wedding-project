@@ -55,6 +55,11 @@ export default function Navbar() {
               Mon espace
             </NavLink>
           )}
+          {user?.role === 'client' && (
+            <NavLink to="/mes-reservations" className={classeLien}>
+              Mes réservations
+            </NavLink>
+          )}
         </div>
 
         {/* Compte (desktop) */}
@@ -111,6 +116,11 @@ export default function Navbar() {
           {user?.role === 'prestataire' && (
             <NavLink to="/espace" className={classeLien} onClick={fermer}>
               Mon espace
+            </NavLink>
+          )}
+          {user?.role === 'client' && (
+            <NavLink to="/mes-reservations" className={classeLien} onClick={fermer}>
+              Mes réservations
             </NavLink>
           )}
           <div className="border-t border-black/5 pt-2">
