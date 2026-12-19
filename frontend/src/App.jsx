@@ -19,6 +19,12 @@ import EspaceGalerie from './pages/espace/EspaceGalerie.jsx';
 import EspaceCalendrier from './pages/espace/EspaceCalendrier.jsx';
 import EspaceDemandes from './pages/espace/EspaceDemandes.jsx';
 import MesReservations from './pages/MesReservations.jsx';
+import AdminLayout from './pages/admin/AdminLayout.jsx';
+import Admin from './pages/admin/Admin.jsx';
+import AdminPrestataires from './pages/admin/AdminPrestataires.jsx';
+import AdminCategories from './pages/admin/AdminCategories.jsx';
+import AdminUtilisateurs from './pages/admin/AdminUtilisateurs.jsx';
+import AdminAvis from './pages/admin/AdminAvis.jsx';
 
 /** Remonte en haut de page a chaque changement d'URL */
 function HautDePage() {
@@ -56,6 +62,15 @@ export default function App() {
             <Route path="galerie" element={<EspaceGalerie />} />
             <Route path="calendrier" element={<EspaceCalendrier />} />
             <Route path="demandes" element={<EspaceDemandes />} />
+          </Route>
+
+          {/* --- Administration (Phase 4) : routes imbriquees --- */}
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<Admin />} />
+            <Route path="prestataires" element={<AdminPrestataires />} />
+            <Route path="categories" element={<AdminCategories />} />
+            <Route path="utilisateurs" element={<AdminUtilisateurs />} />
+            <Route path="avis" element={<AdminAvis />} />
           </Route>
 
           <Route path="*" element={<NotFound />} />
