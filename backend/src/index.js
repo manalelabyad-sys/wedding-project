@@ -13,6 +13,10 @@ import espaceRoutes from './routes/espace.js';
 import publicRoutes from './routes/public.js';
 import reservationsRoutes from './routes/reservations.js';
 import adminRoutes from './routes/admin.js';
+import favorisRoutes from './routes/favoris.js'; // favoris du client (phase 5)
+import messagesRoutes from './routes/messages.js'; // messagerie interne (phase 5)
+import projetRoutes from './routes/projet.js'; // projet d'evenement (phase 5)
+import comparateurRoutes from './routes/comparateur.js'; // comparateur (phase 5)
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -36,6 +40,10 @@ app.use('/api/auth', authRoutes);
 app.use('/api/espace', espaceRoutes); // espace prestataire (role requis)
 app.use('/api/reservations', reservationsRoutes); // demandes (role client)
 app.use('/api/admin', adminRoutes); // espace administrateur (role admin)
+app.use('/api/favoris', favorisRoutes); // favoris (role client)
+app.use('/api/messages', messagesRoutes); // messagerie liee a une reservation
+app.use('/api/projet', projetRoutes); // projet d'evenement (role client)
+app.use('/api/comparateur', comparateurRoutes); // comparateur (public)
 app.use('/api', publicRoutes);
 
 // --- Fichiers statiques : images du seed + photos uploadees -----------
