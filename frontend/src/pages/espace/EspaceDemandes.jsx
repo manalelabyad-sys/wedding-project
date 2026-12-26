@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../lib/api.js';
 import StatutReservation from '../../components/StatutReservation.jsx';
+import FilMessages from '../../components/FilMessages.jsx';
 import { Chargement, MessageErreur, Vide } from '../../components/Etats.jsx';
 import { formatDate } from '../../lib/format.js';
 
@@ -35,6 +36,7 @@ function Bouton({ children, onClick, couleur = 'neutre', disabled }) {
 function CarteDemande({ r, onChanger }) {
   const [erreur, setErreur] = useState(null);
   const [dateProposee, setDateProposee] = useState('');
+  const [discussion, setDiscussion] = useState(false); // fil de messages ouvert ?
 
   /** Envoie l'action au serveur puis recharge la liste. */
   async function repondre(action, corps = {}) {
@@ -85,6 +87,18 @@ function CarteDemande({ r, onChanger }) {
           ⏳ Vous avez proposé le <b>{formatDate(r.date_proposee)}</b>
         </p>
       )}
+
+      {/* Phase 5 : discussion interne avec le client */}
+      <div className="mt-3">
+        <button
+          type="button"
+          onClick={() => setDiscussion((o) => !o)}
+          className="rounded-lg border border-black/10 px-3 py-1.5 text-sm font-semibold hover:border-primary/40 hover:text-primary"
+        >
+          {discussion ? 'Masquer la discussion' : '💬 Discuter avec le client'}
+        </button>
+        {discussion && <FilMessages reservationId={r.id} />}
+      </div>
 
       <MessageErreur message={erreur} />
 

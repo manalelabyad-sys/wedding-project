@@ -12,6 +12,7 @@ import { api } from '../lib/api.js';
 import RequireRole from '../components/RequireRole.jsx';
 import StatutReservation from '../components/StatutReservation.jsx';
 import RatingStars from '../components/RatingStars.jsx';
+import FilMessages from '../components/FilMessages.jsx';
 import { Chargement, MessageErreur, Vide } from '../components/Etats.jsx';
 import { formatDate } from '../lib/format.js';
 
@@ -87,6 +88,7 @@ function FormulaireAvis({ reservation, onEnvoye }) {
 
 function CarteReservation({ r, onChanger }) {
   const [erreur, setErreur] = useState(null);
+  const [discussion, setDiscussion] = useState(false); // fil de messages ouvert ?
 
   async function annuler() {
     if (!window.confirm('Annuler cette demande ?')) return;
@@ -165,6 +167,18 @@ function CarteReservation({ r, onChanger }) {
           </ul>
         </details>
       )}
+
+      {/* Phase 5 : discussion interne liee a la demande */}
+      <div className="mt-3">
+        <button
+          type="button"
+          onClick={() => setDiscussion((o) => !o)}
+          className="rounded-lg border border-black/10 px-3 py-1.5 text-sm font-semibold hover:border-primary/40 hover:text-primary"
+        >
+          {discussion ? 'Masquer la discussion' : '💬 Discuter'}
+        </button>
+        {discussion && <FilMessages reservationId={r.id} />}
+      </div>
 
       <MessageErreur message={erreur} />
 

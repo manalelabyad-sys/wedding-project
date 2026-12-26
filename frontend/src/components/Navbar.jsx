@@ -56,9 +56,17 @@ export default function Navbar() {
             </NavLink>
           )}
           {user?.role === 'client' && (
-            <NavLink to="/mes-reservations" className={classeLien}>
-              Mes réservations
-            </NavLink>
+            <>
+              <NavLink to="/mes-reservations" className={classeLien}>
+                Mes réservations
+              </NavLink>
+              <NavLink to="/mon-projet" className={classeLien}>
+                Mon projet
+              </NavLink>
+              <NavLink to="/favoris" className={classeLien}>
+                Favoris
+              </NavLink>
+            </>
           )}
           {user?.role === 'admin' && (
             <NavLink to="/admin" className={classeLien}>
@@ -124,9 +132,17 @@ export default function Navbar() {
             </NavLink>
           )}
           {user?.role === 'client' && (
-            <NavLink to="/mes-reservations" className={classeLien} onClick={fermer}>
-              Mes réservations
-            </NavLink>
+            <>
+              <NavLink to="/mes-reservations" className={classeLien} onClick={fermer}>
+                Mes réservations
+              </NavLink>
+              <NavLink to="/mon-projet" className={classeLien} onClick={fermer}>
+                Mon projet
+              </NavLink>
+              <NavLink to="/favoris" className={classeLien} onClick={fermer}>
+                Favoris
+              </NavLink>
+            </>
           )}
           {user?.role === 'admin' && (
             <NavLink to="/admin" className={classeLien} onClick={fermer}>

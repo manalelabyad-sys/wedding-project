@@ -17,6 +17,13 @@ const router = Router();
 // --- Garde d'acces : client connecte uniquement -----------------------
 router.use(authRequired, roleRequired('client'));
 
+// GET /api/favoris/ids  -> uniquement les ids (leger : sert a afficher
+// les coeurs pleins sur TOUTES les cartes de l'annuaire avec UNE requete)
+router.get('/ids', (req, res) => {
+  const lignes = all('SELECT prestataire_id FROM favoris WHERE client_id = ?', [req.user.id]);
+  res.json({ ids: lignes.map((l) => l.prestataire_id) });
+});
+
 // GET /api/favoris  -> les memes donnees que les cartes de la liste
 router.get('/', (req, res) => {
   const favoris = all(

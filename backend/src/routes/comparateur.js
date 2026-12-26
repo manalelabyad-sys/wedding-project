@@ -61,8 +61,9 @@ router.get('/', (req, res) => {
   );
 
   // Services de chaque fiche (pour la ligne "prestations proposees")
+  // L'id est indispensable : le frontend s'en sert comme "cle" React
   const services = all(
-    `SELECT prestataire_id, titre AS nom, prix_min FROM services
+    `SELECT id, prestataire_id, titre AS nom, prix_min FROM services
       WHERE prestataire_id IN (${placeholders})
       ORDER BY prestataire_id, id`,
     uniques

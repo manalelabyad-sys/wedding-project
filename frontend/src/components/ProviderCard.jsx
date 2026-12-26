@@ -4,6 +4,8 @@
 // ------------------------------------------------------------------
 import { Link } from 'react-router-dom';
 import RatingStars from './RatingStars.jsx';
+import BoutonFavori from './BoutonFavori.jsx';
+import BoutonComparer from './BoutonComparer.jsx';
 import { formatPrix, onImageErreur } from '../lib/format.js';
 
 export default function ProviderCard({ prestataire: p }) {
@@ -30,6 +32,14 @@ export default function ProviderCard({ prestataire: p }) {
             ✓ Vérifié
           </span>
         )}
+
+        {/* Phase 5 : favori (coeur) + comparateur, en bas a droite de la photo.
+            Les deux boutons sont dans le lien <Link> de la carte : leur
+            onClick empeche la navigation (voir BoutonFavori / BoutonComparer). */}
+        <div className="absolute bottom-3 right-3 flex gap-2">
+          <BoutonFavori prestataireId={p.id} />
+          <BoutonComparer prestataireId={p.id} nom={p.nom_commercial} />
+        </div>
       </div>
 
       {/* Infos */}
